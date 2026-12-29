@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keşif Testi — Çevre ve Kültür</title>
+<style>
+  :root {
+    --bg: #eef4f0;
+    --card: #ffffff;
+    --soft: #f4f8f5;
+    --text: #16241b;
+    --muted: #4f6458;
+    --primary: #2d6a4f;
+    --primary-dark: #1b4332;
+    --primary-light: #d8f3dc;
+    --danger: #b83b3b;
+    --danger-light: #fbe3e3;
+    --accent: #c98a2e;
+    --accent-light: #fdf2dc;
+    --border: #d0dfd5;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 20px 14px 40px;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: 1.45rem;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .score-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .q-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: var(--soft);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 14px;
+    font-size: 0.93rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eaf4ed;
+  }
+
+  .opt-btn.correct {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  .opt-btn.wrong {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: #6b1b1b;
+  }
+
+  .explain {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    font-size: 0.89rem;
+    color: #4f3510;
+  }
+
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 18px;
+  }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn:hover { background: var(--primary-dark); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>Çevre ve Kültür Keşif Testi</h1>
+      <p>Ekolojik kırılmalar, etik yaklaşımlar ve kültürel anlatılar üzerine düzenlenmiş etkileşimli değerlendirme.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all" type="button">Tümü</button>
+        <button class="filter-btn" data-cat="kriz" type="button">Kriz &amp; Ekoloji</button>
+        <button class="filter-btn" data-cat="kultur" type="button">Kültürel Hafıza</button>
+        <button class="filter-btn" data-cat="anlati" type="button">Anlatılar</button>
+      </div>
+      <div class="score-box" id="scoreBox">Yanıtlanan: 0 / 15 · Doğru: 0</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="footer-bar">
+      <div id="summaryText">Soruları yanıtladıkça puan ve gerekçeler burada güncellenir.</div>
+      <button class="btn" id="btnReset" type="button">Testi Sıfırla</button>
+    </div>
+  </div>
+
+<script>
+  const QUESTIONS = [
+    {
+      cat: "kriz",
+      tag: "Kavram",
+      q: "Çevre kavramı aşağıdakilerden hangisini kapsar?",
+      options: [
+        "Yalnızca doğal kaynakları",
+        "Yalnızca insanın yaşadığı fiziksel alanı",
+        "Canlıların etkileşimde bulunduğu biyolojik, sosyal ve fiziksel ortamları",
+        "Yalnızca bitki ve hayvanların ortamını"
+      ],
+      correct: 2,
+      explain: "Çevre yalnızca fiziksel veya doğal unsurlardan ibaret değildir; canlıların etkileşim içinde olduğu sosyal ve biyolojik bütünlüğü kapsar."
+    },
+    {
+      cat: "kriz",
+      tag: "Kriz Analizi",
+      q: "Aral Gölü'nün büyük ölçüde kurumasının temel nedeni nedir?",
+      options: [
+        "Su kaynaklarının yönünün değiştirilmesi",
+        "Aşırı kar ve yağmur yağışı",
+        "Deniz seviyesinin alçalması",
+        "Volkanik faaliyetler"
+      ],
+      correct: 0,
+      explain: "Gölü besleyen akarsuların yoğun tarımsal sulama için yönlendirilmesi, Aral Gölü'nün hızla küçülmesine yol açmıştır."
+    },
+    {
+      cat: "kultur",
+      tag: "Kültürel Miras",
+      q: "Türk kültüründeki doğa motiflerinin günümüz çevre eğitiminde kullanılmasının en önemli katkısı nedir?",
+      options: [
+        "Öğrencilerin yalnızca destanları ezberlemesini sağlamak",
+        "Kültürel mirası çevre etiği ve sorumluluk bilinciyle ilişkilendirmek",
+        "Çevre sorunlarının geçmişte kaldığını göstermek",
+        "Doğal kaynakların ekonomik değerini kültür yoluyla artırmak"
+      ],
+      correct: 1,
+      explain: "Geleneksel motifler, soyut çevre ilkelerini tanıdık kültürel bağlamlarla somutlaştırır."
+    },
+    {
+      cat: "kriz",
+      tag: "Sürdürülebilirlik",
+      q: "Sürdürülebilir kalkınma ne anlama gelir?",
+      options: [
+        "Doğal kaynakları mümkün olduğunca hızlı tüketmek",
+        "Yalnızca ekonomik büyümeye odaklanmak",
+        "Bugünün ve geleceğin ihtiyaçlarını tehlikeye atmadan karşılamak",
+        "Sanayileşme faaliyetlerini tamamen durdurmak"
+      ],
+      correct: 2,
+      explain: "Sürdürülebilir kalkınma, bugünkü gereksinimleri karşılarken gelecek kuşakların yaşam ve kaynak hakkını korumayı esas alır."
+    },
+    {
+      cat: "kultur",
+      tag: "İnanç & Doğa",
+      q: "Gök Tanrı inancı bağlamında doğa ve insan ilişkisi nasıl değerlendirilir?",
+      options: [
+        "İnsan doğanın mutlak sahibidir.",
+        "İnsan evrenin düzeninin bir parçasıdır.",
+        "Doğa yalnızca ekonomik kaynaklardan oluşur.",
+        "İnsan doğadan tamamen bağımsızdır."
+      ],
+      correct: 1,
+      explain: "İnsanı doğanın üstünde bir efendi yerine kozmik dengenin bir parçası olarak gören yaklaşım, ölçülülüğü destekler."
+    },
+    {
+      cat: "kriz",
+      tag: "Tarihsel Kriz",
+      q: "1986 yılında yaşanan Çernobil Felaketi hangi alandaki bir kazayla ilişkilidir?",
+      options: [
+        "Nükleer enerji",
+        "Tarımsal üretim",
+        "Orman işletmeciliği",
+        "Deniz taşımacılığı"
+      ],
+      correct: 0,
+      explain: "Çernobil, nükleer santralde meydana gelen ve sınır ötesi etkiler bırakan en bilinen felaketlerden biridir."
+    },
+    {
+      cat: "kultur",
+      tag: "Eğitim",
+      q: "Türk kültüründe doğaya saygı anlayışının günümüz çevre eğitiminde kullanılmasının en önemli katkısı nedir?",
+      options: [
+        "Sadece tarih bilgisini artırmak",
+        "Ekonomik üretimi hızlandırmak",
+        "Kültürel değerler aracılığıyla sorumluluk geliştirmek",
+        "Şehirleşmeyi yaygınlaştırmak"
+      ],
+      correct: 2,
+      explain: "Değer temelli öğrenme, kuralları dışarıdan dayatmak yerine içselleştirilmiş bir tutum oluşturmaya yardımcı olur."
+    },
+    {
+      cat: "kriz",
+      tag: "Çevre Etiği",
+      q: "Çevre etiğinin temel inceleme alanı nedir?",
+      options: [
+        "İnsanların doğadan nasıl ekonomik kazanç sağlayacağı",
+        "İnsanın doğaya ve diğer canlılara karşı ahlaki sorumlulukları",
+        "Doğal kaynakların sınırsız kullanımı",
+        "Teknolojik gelişmelerin hızlandırılması"
+      ],
+      correct: 1,
+      explain: "Çevre etiği, ahlaki sorumluluk alanını yalnızca insanlar arası ilişkilerle sınırlamayıp doğayı da kapsar."
+    },
+    {
+      cat: "kriz",
+      tag: "Bireysel Tutum",
+      q: "Bir kişi yere çöp atmıyor ancak çevreyi korumak için başka hiçbir davranışta bulunmuyor. Bu durum neyi gösterir?",
+      options: [
+        "Çevre sorumluluğunu tamamen bildiğini",
+        "Çevre sorunlarını tamamen çözdüğünü",
+        "Bireysel sorumluluğunu tek başına yeterli gördüğünü / çevre bilincinin tam gelişmediğini",
+        "Ekolojik ayak izinin sıfırlandığını"
+      ],
+      correct: 2,
+      explain: "Zarar vermemek önemli bir başlangıçtır; ancak tüketim, enerji ve koruma boyutlarında bütüncül farkındalık gerektirir."
+    },
+    {
+      cat: "kriz",
+      tag: "Tarihsel Kriz",
+      q: "Exxon Valdez felaketi hangi çevre sorunuyla tanınmaktadır?",
+      options: [
+        "Hava kirliliği",
+        "Petrol sızıntısı",
+        "Toprak erozyonu",
+        "Ormansızlaşma"
+      ],
+      correct: 1,
+      explain: "1989'da Alaska kıyılarında yaşanan tanker kazası, geniş kıyı ekosistemlerini etkileyen büyük bir petrol sızıntısına yol açmıştır."
+    },
+    {
+      cat: "kultur",
+      tag: "İnanç & Doğa",
+      q: "Eski Türk inanç sisteminde dağ, orman, göl ve nehirlerin koruyucu ruhlarla ilişkilendirildiği anlayış hangisidir?",
+      options: [
+        "Gök Tanrı inancı",
+        "Ağaç kültü",
+        "Yer-Su inancı",
+        "Atalar kültü"
+      ],
+      correct: 2,
+      explain: "Yer-Su anlayışı, coğrafi unsurların kutsal sayılması ve zarar verilmemesi üzerinden doğal dengeyi korur."
+    },
+    {
+      cat: "kriz",
+      tag: "Sağlık & Ekoloji",
+      q: "Minamata Hastalığı'nın ortaya çıkmasına neden olan ağır metal hangisidir?",
+      options: [
+        "Demir",
+        "Çinko",
+        "Bakır",
+        "Cıva"
+      ],
+      correct: 3,
+      explain: "Endüstriyel atıklarla denize karışan cıva, besin zincirinde birikerek ağır nörolojik hasarlara neden olmuştur."
+    },
+    {
+      cat: "kultur",
+      tag: "Mitoloji",
+      q: "Türk mitolojisinde doğaya zarar vermek hangi düşünceyle ilişkilendirilebilir?",
+      options: [
+        "Kozmik düzenin bozulması",
+        "Toplumsal dayanışmanın güçlenmesi",
+        "Ekonomik refahın artması",
+        "Kültürel gelişimin hızlanması"
+      ],
+      correct: 0,
+      explain: "Mitolojik anlatılarda doğanın tahribi yalnızca fiziksel bir kayıp değil, evrensel dengenin bozulması olarak görülür."
+    },
+    {
+      cat: "anlati",
+      tag: "Anka'nın Kanatlarındaki Saklı Umut",
+      q: "Hikâyenin vermek istediği temel mesaj aşağıdakilerden hangisidir?",
+      options: [
+        "Teknolojik gelişmeler çevre sorunlarını kendiliğinden çözer",
+        "Doğa kendisini her koşulda hiç zorlanmadan yenileyebilir",
+        "Çevre sorunları yalnızca bilim insanlarını ilgilendiren bir konudur",
+        "İnsan doğaya karşı sorumluluklarını yerine getirerek çevre sorunlarını azaltabilir"
+      ],
+      correct: 3,
+      explain: "Ekolojik toparlanma, pasif bir bekleyişten ziyade bilinçli insan eylemiyle desteklenir."
+    },
+    {
+      cat: "anlati",
+      tag: "Bir Demirin Bin Masalı",
+      q: "Demirci Turgut'un kullandığı 'Sakla samanı, gelir zamanı.' atasözü hikâyede hangi düşünceyi desteklemektedir?",
+      options: [
+        "Eski eşyaların hiçbir işe yaramadığı",
+        "Her şeyin hemen tüketilmesi gerektiği",
+        "Değersiz görünen şeylerin bile ileride işe yarayabileceği",
+        "Yeni alınan ürünlerin her zaman daha iyi olduğu"
+      ],
+      correct: 2,
+      explain: "Tutumluluk ve yeniden değerlendirme kültürü, israfı azaltıp kaynak ömrünü uzatır."
+    }
+  ];
+
+  const state = {
+    filter: "all",
+    answers: {}
+  };
+
+  function render() {
+    const container = document.getElementById("questionsContainer");
+    const list = QUESTIONS.map((item, idx) => ({ ...item, idx }))
+      .filter((item) => state.filter === "all" || item.cat === state.filter);
+
+    container.innerHTML = list.map((item) => {
+      const chosen = state.answers[item.idx];
+      const answered = chosen !== undefined;
+      const optsHtml = item.options.map((opt, oIdx) => {
+        let cls = "opt-btn";
+        if (answered) {
+          if (oIdx === item.correct) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        }
+        return `<button class="${cls}" type="button" data-q="${item.idx}" data-o="${oIdx}" ${answered ? "disabled" : ""}>${opt}</button>`;
+      }).join("");
+
+      const explainHtml = answered
+        ? `<div class="explain"><strong>${chosen === item.correct ? "Doğru" : "Açıklama"}:</strong> ${item.explain}</div>`
+        : "";
+
+      return `
+        <article class="q-card">
+          <div class="q-meta">
+            <span class="q-num">Soru ${item.idx + 1}</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optsHtml}</div>
+          ${explainHtml}
+        </article>
+      `;
+    }).join("");
+
+    container.querySelectorAll(".opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        if (state.answers[qIdx] !== undefined) return;
+        state.answers[qIdx] = oIdx;
+        render();
+      });
+    });
+
+    updateScore();
+  }
+
+  function updateScore() {
+    const answeredCount = Object.keys(state.answers).length;
+    let correctCount = 0;
+    for (const [qIdx, oIdx] of Object.entries(state.answers)) {
+      if (QUESTIONS[Number(qIdx)].correct === oIdx) correctCount += 1;
+    }
+    document.getElementById("scoreBox").textContent =
+      `Yanıtlanan: ${answeredCount} / ${QUESTIONS.length} · Doğru: ${correctCount}`;
+
+    const summary = document.getElementById("summaryText");
+    if (answeredCount === 0) {
+      summary.textContent = "Soruları yanıtladıkça puan ve gerekçeler burada güncellenir.";
+    } else if (answeredCount < QUESTIONS.length) {
+      summary.textContent = `Şu ana kadar ${answeredCount} soruda ${correctCount} doğru yanıt verdin.`;
+    } else {
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+      summary.textContent = `Test tamamlandı: ${correctCount} / ${QUESTIONS.length} doğru (%${pct}).`;
+    }
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.cat;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    state.answers = {};
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
